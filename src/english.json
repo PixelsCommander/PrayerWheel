@@ -1,0 +1,27 @@
+{
+  "name": "English",
+  "title": "Online Tibetan prayer wheel",
+  "guide": "Prayer wheel guide & FAQ",
+  "back": "Back to the wheel",
+  "loading": "Loading the wheel…",
+  "failed": "The wheel needs WebGL and a network connection. Reload to try again.",
+  "spin": "Swipe left or drag to spin the wheel.",
+  "settings": "Personalize your wheel",
+  "close": "Close",
+  "message": "Message",
+  "include": "Include traditional prayers",
+  "preview": "Preview wheel",
+  "share": "Share wheel",
+  "qr": "QR code",
+  "card": "Download card",
+  "reset": "Restore defaults",
+  "copied": "Link copied",
+  "copy": "Copy this link",
+  "privacy": "Anyone with the link can read your message.",
+  "error": "Could not create the image. Try sharing the link instead.",
+  "prayers": [
+    "May all beings everywhere be happy and free",
+    "May all beings everywhere be free of suffering",
+    "May my thoughts, words, and actions contribute in some way to happiness and freedom for all"
+  ]
+}

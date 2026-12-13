@@ -88,23 +88,23 @@
     "images" : [
         {
             "mimeType" : "image/jpeg",
-            "name" : "tibetian_normal.jpg",
-            "uri" : "tibetian_normal.jpg"
+            "name" : "normal.webp",
+            "uri" : "normal.webp"
         },
         {
             "mimeType" : "image/jpeg",
-            "name" : "tibetian_occlusion++.jpg",
-            "uri" : "tibetian_occlusion++.jpg"
+            "name" : "occlusion.webp",
+            "uri" : "occlusion.webp"
         },
         {
             "mimeType" : "image/jpeg",
-            "name" : "tibetian_albedo.jpg",
-            "uri" : "tibetian_albedo.jpg"
+            "name" : "albedo.webp",
+            "uri" : "albedo.webp"
         },
         {
             "mimeType" : "image/jpeg",
-            "name" : "tibetian_roughnes.jpg",
-            "uri" : "tibetian_roughnes.jpg"
+            "name" : "roughnes.webp",
+            "uri" : "roughnes.webp"
         }
     ],
     "accessors" : [

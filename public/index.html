@@ -2,63 +2,137 @@
 <html lang="en">
 <head>
     <meta charset="utf-8"/>
-    <link rel="shortcut icon" href="%PUBLIC_URL%/favicon.ico"/>
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1, shrink-to-fit=no, maximum-scale=1, user-scalable=0">
-    <meta name="theme-color" content="#000000"/>
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json"/>
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#000000">
-    <meta name="theme-color" content="#000000">
-    <meta name="msapplication-navbutton-color" content="#00000">
+    <meta name="referrer" content="strict-origin"/>
+    <link rel="icon" href="/images/icon-48.png" sizes="48x48">
+    <link rel="icon" href="/images/icon-96.png" sizes="96x96">
+    <link rel="apple-touch-icon" href="/images/icon-180.png" sizes="180x180">
+    <link rel="preload" href="/images/preview.webp" as="image" fetchpriority="high">
+    <link rel="preload" href="/assets/prayer-wheel/prayerdrum.gltf" as="fetch" crossorigin>
+    <link rel="preload" href="/assets/environment-specular.env" as="fetch" crossorigin>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#201b17">
+    <link rel="manifest" href="/manifest.json">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Prayer Wheel - free Buddhist prayer wheel application</title>
-    <meta property="og:url"                content="http://www.karmawheel.org" />
-    <meta property="og:title"              content="Karma wheel - Prayer wheel application which is forever free and accessible for everyone" />
-    <meta property="og:description"        content="Buddhist prayer wheel produces positive karma and purifies space when spinning. This application could be used from any computer or mobile phone since His Holiness, the Dalai Lama, has said that having the mantra on computer works the same as a traditional." />
-    <meta property="og:image"              content="http://www.karmawheel.org/assets/ogb.png" />
-    <link href="./assets/ribbons.css" rel="stylesheet" type="text/css" />
-    <link href="./assets/loader.css" rel="stylesheet" type="text/css" />
+    <title>Free Online Tibetan Prayer Wheel in 3D | Karma Wheel</title>
+    <meta name="description" content="Spin a free 3D Tibetan prayer wheel, share a personal dedication and learn why Buddhists turn prayer wheels clockwise and what Om Mani Padme Hum means.">
+    <link rel="canonical" href="https://karmawheel.org/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Karma Wheel">
+    <meta property="og:url" content="https://karmawheel.org/">
+    <meta property="og:title" content="Karma Wheel | Online Tibetan Prayer Wheel">
+    <meta property="og:description" content="Spin a 3D prayer wheel, share a dedication and explore the Tibetan Buddhist tradition behind the wheel.">
+    <meta property="og:image" content="https://karmawheel.org/images/karma-wheel.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Karma Wheel online prayer wheel">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Karma Wheel",
+        "url": "https://karmawheel.org/",
+        "description": "A free interactive 3D prayer wheel with shareable personal dedications.",
+        "isAccessibleForFree": true,
+        "inLanguage": "en",
+        "browserRequirements": "JavaScript and WebGL",
+        "operatingSystem": "Any"
+    }
+    </script>
+    <link href="/assets/guide.css" rel="stylesheet">
+    <noscript><style>#Loader, #wheel, .return-link { display: none; }</style></noscript>
+    <link href="/assets/loader.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
-<noscript>You need to enable JavaScript to run this app.</noscript>
-<div id="root"></div>
-<div id="Loader" class="Loader">
-    <div class="Centered">
-        <div class="Loader-content">
-            <div class="Centered">
-                <div class="Wheel">
-                    <img width="auto" src="./assets/loading-wheel.png">
-                </div>
-                <img class="Header" src="./assets/loading-text.svg">
-                <p class="Loader-text Blink">
-                    Loading...
-                </p>
-                <p class="Loader-text">Keeping prayer wheel practice forever free and accessible for everyone.<br/>
-                    Since His Holiness, the Dalai Lama, has said that having the mantra on computer works
-                    the same as a traditional.</p>
-                <a class="Bottom-link" href="http://pixelscommander.com/interactive-revolution/can-computer-pray-for-the-benefit-of-all-living-beings-praying-with-javascript-and-webgl/">Post about creating KarmaWheel.org</a>
-            </div>
+<main>
+    <section id="wheel" aria-label="Interactive prayer wheel">
+        <div id="root" data-nosnippet></div>
+        <div id="Loader" data-nosnippet>
+            <img src="/images/preview.webp" width="640" height="480" alt="" fetchpriority="high">
+            <p class="loading" role="status">Loading the wheel…</p>
+            <p class="error" role="alert">The wheel needs WebGL and a network connection. Reload to try again.</p>
         </div>
-    </div>
-    <div class="ribbon left black">
-        <a href="https://github.com/PixelsCommander/PrayerWheel">Fork me on GitHub</a>
-    </div>
-    <div style="display: none">
-        <!--LiveInternet counter--><script type="text/javascript">
-        document.write('<a href="//www.liveinternet.ru/click" '+
-            'target="_blank"><img src="//counter.yadro.ru/hit?t45.6;r'+
-            escape(document.referrer)+((typeof(screen)=='undefined')?'':
-                ';s'+screen.width+'*'+screen.height+'*'+(screen.colorDepth?
-                screen.colorDepth:screen.pixelDepth))+';u'+escape(document.URL)+
-            ';h'+escape(document.title.substring(0,150))+';'+Math.random()+
-            '" alt="" title="LiveInternet" '+
-            'border="0" width="31" height="31"><\/a>')
-    </script><!--/LiveInternet-->
-
-    </div>
-</div>
-
+        <a class="guide-link" href="#guide">Prayer wheel guide &amp; FAQ <span aria-hidden="true">↓</span></a>
+    </section>
+    <article id="guide" tabindex="-1">
+        <header>
+            <a class="return-link" href="#wheel">↑ Back to the wheel</a>
+            <h1>Online Tibetan prayer wheel</h1>
+            <p class="lead">Swipe or drag to spin this virtual prayer wheel. As it turns, bring someone to mind and consider a simple wish for them. What would bring them a little peace today?</p>
+            <noscript>To spin the 3D wheel, enable JavaScript in a browser with WebGL. You can read the entire guide below without JavaScript.</noscript>
+        </header>
+        <section>
+            <h2>What is a Tibetan prayer wheel?</h2>
+            <p>A Tibetan Buddhist prayer wheel, also called a <em>mani wheel</em>, is a cylinder that turns around a spindle. Inside, a long strip of paper bears repeated mantras, sacred words or phrases used in Buddhist practice.</p>
+            <p>A handheld wheel has a detail that is easy to miss. A small weight hangs from a chain on the drum. As the person holding the handle moves their wrist, the weight swings around the drum and helps keep it turning. At a temple, a visitor might instead walk along a row of mounted wheels, setting each one in motion by hand.</p>
+            <p>The <a href="https://www.nms.ac.uk/discover-catalogue/the-making-of-a-tibetan-prayer-wheel-house">National Museums Scotland account of building a prayer wheel house</a> shows how much work goes into the part visitors rarely see, from preparing the printed sheets to winding them around the central shaft.</p>
+        </section>
+        <section>
+            <h2>How to use Karma Wheel</h2>
+            <ol>
+                <li><strong>Set an intention.</strong> You might dedicate a few moments to a friend, a stranger or all living beings.</li>
+                <li><strong>Spin the drum.</strong> Swipe left across the wheel on a phone or drag it with a mouse. With a keyboard, focus the wheel and press Space or Enter repeatedly. Keep it spinning quickly for a few seconds to see a prayer appear.</li>
+                <li><strong>Read as it turns.</strong> Stay with one line or keep spinning to see the next. When you let go, the wheel gradually returns to a gentle rotation.</li>
+            </ol>
+        </section>
+        <section id="faq" itemscope itemtype="https://schema.org/FAQPage">
+            <h2>Prayer wheel FAQ</h2>
+            <details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+                <summary itemprop="name">Why do Tibetan Buddhists spin prayer wheels?</summary>
+                <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+                    <p itemprop="text">In Tibetan Buddhist practice, turning the wheel with intention is understood as a way of reciting the mantras inside. Practitioners may dedicate the merit of this act to the well-being of others.</p>
+                </div>
+            </details>
+            <details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+                <summary itemprop="name">Which way do you turn a Tibetan Buddhist prayer wheel?</summary>
+                <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+                    <p itemprop="text">The usual direction is clockwise. The writing on the scroll is arranged so that the mantra passes in reading order as the drum turns.</p>
+                </div>
+            </details>
+            <details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+                <summary itemprop="name">What does Om Mani Padme Hum mean?</summary>
+                <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+                    <p itemprop="text">Om Mani Padme Hum is a six-syllable mantra associated with Avalokiteshvara, the bodhisattva of compassion. The word mani means “jewel” and padme evokes the lotus. In practice, the mantra is a way to bring compassion to mind.</p>
+                </div>
+            </details>
+            <details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+                <summary itemprop="name">Do you have to say the mantra aloud?</summary>
+                <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+                    <p itemprop="text">You can turn the wheel silently. Some practitioners also recite the mantra as they turn the wheel, matching a repeated sound to a repeated movement.</p>
+                </div>
+            </details>
+            <details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+                <summary itemprop="name">How does an online Buddhist prayer wheel differ from a physical one?</summary>
+                <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+                    <p itemprop="text">A traditional drum holds a roll of written mantras. Karma Wheel is a 3D model. When you spin it quickly, a wish appears on screen. You can also <a href="/personalized-prayer-wheel/">write a dedication for someone</a> or follow a <a href="/prayer-wheel-meditation/">three-minute meditation</a> at the slower pace.</p>
+                </div>
+            </details>
+            <details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+                <summary itemprop="name">Can I send someone a personalized prayer wheel?</summary>
+                <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+                    <p itemprop="text">Yes. Open the gear icon, enter a message of up to 250 characters and choose whether to include the traditional prayers. Select Preview wheel to see the introduction or Share wheel to send a link. Anyone with the link can read the message, so leave out private details.</p>
+                </div>
+            </details>
+            <details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+                <summary itemprop="name">Is Karma Wheel free to use?</summary>
+                <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+                    <p itemprop="text">Yes. You can spin the wheel and share a dedication without paying, installing an app or creating an account. The interactive wheel needs a browser with JavaScript and WebGL.</p>
+                </div>
+            </details>
+        </section>
+        <footer>
+            <p><a href="/share/">Embed Karma Wheel on your site</a> · <a href="https://github.com/PixelsCommander/PrayerWheel">Source code</a> · <a href="https://pixelscommander.com/interactive-revolution/can-computer-pray-for-the-benefit-of-all-living-beings-praying-with-javascript-and-webgl/">How Karma Wheel was made</a></p>
+            <h2>Explore the museum collections</h2>
+            <ul>
+                <li><a href="https://rubinmuseum.org/projecthimalayanart/essays/prayer-wheel/">The Rubin Museum’s illustrated guide to prayer wheel practice</a></li>
+                <li><a href="https://www.horniman.ac.uk/object/nn12721/">A printed mantra roll in the Horniman Museum collection</a></li>
+                <li><a href="https://www.gardnermuseum.org/experience/collection/12252">A handheld mani wheel at the Isabella Stewart Gardner Museum</a></li>
+            </ul>
+            <a class="return-link" href="#wheel">↑ Spin the prayer wheel</a>
+        </footer>
+    </article>
+</main>
+<script defer src="/assets/metrics.js"></script>
 </body>
 </html>

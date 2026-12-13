@@ -12,25 +12,6 @@ code {
     monospace;
 }
 
-html {
-    overflow: hidden;
-}
-
-body {
-    overflow: auto;
-
-}
-
-html, body {
-    height: 100%;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    overflow-scrolling: touch;
-    overscroll-behavior: none;
-    -webkit-overflow-scrolling: touch;
-}
-
 #root, .App, .ViewPort {
     width: 100%;
     height: 100%;
@@ -74,7 +55,9 @@ html, body {
     width: 100%;
     background-color: rgba(0, 0, 0, 0.5);
     padding: 1em;
-    font-size: 2.5em;
+    overflow-wrap: anywhere;
+    font-size: min(2.5em, 6vw, 5vh);
+    line-height: 1.2;
     font-family: Georgia, "Times New Roman";
     color: #ffffff;
     text-align: center;
@@ -104,4 +87,118 @@ html, body {
     100% {
         left: -15%;
     }
+}
+.CustomizeButton, .CustomizeDialog button {
+    cursor: pointer;
+    color: #ffe2a5;
+    background: transparent;
+    border: 0;
+    font: inherit;
+    min-height: 44px;
+}
+
+.CustomizeButton {
+    position: absolute;
+    top: max(16px, env(safe-area-inset-top));
+    right: 16px;
+    width: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #21180ed9;
+    border: 1px solid #e8c48680;
+    opacity: .6;
+    transition: opacity .3s;
+}
+
+.CustomizeButton:hover, .CustomizeButton:focus {
+    opacity: 1;
+}
+
+.CustomizeDialog {
+    box-sizing: border-box;
+    width: min(440px, 94vw);
+    max-height: 94vh;
+    max-height: 94dvh;
+    padding: 0;
+    border-radius: 20px;
+    background: #201b17f5;
+    color: #fff7e8;
+    border: 1px solid #dfbf8059;
+    box-shadow: 0 16px 70px #0007;
+}
+
+.CustomizeDialog::backdrop {
+    background: #130e086b;
+    backdrop-filter: blur(7px);
+}
+
+.CustomizeBody {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    font-size: 15px;
+}
+
+.CustomizeBody h2 {
+    margin: 0 24px 24px 0;
+    font: normal 26px Georgia, serif;
+    color: #ffe2a5;
+}
+
+.CustomizeBody .CloseButton {
+    position: absolute;
+    top: 16px;
+    right: 10px;
+    width: 44px;
+    font-size: 26px;
+}
+
+.CustomizeBody textarea, .CustomizeBody input[readonly] {
+    background: #0003;
+    border: 1px solid #dfbf8077;
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 8px;
+    color: inherit;
+    font: 18px/1.4 Georgia, serif;
+    resize: vertical;
+}
+
+.CustomizeBody textarea::placeholder { color: #b9ada1; }
+.CustomizeBody :focus-visible { outline: 2px solid #ffe2a5; }
+.HintCount, .ShareInfo { font-size: 13px; color: #d3c7b9; }
+.HintCount { text-align: right; margin-top: 6px; }
+.ShareInfo { text-align: center; margin: 14px 0 6px; }
+.IncludeDefaults { display: flex; align-items: center; min-height: 44px; margin-bottom: 8px; }
+.IncludeDefaults input { accent-color: #efcb89; width: 18px; height: 18px; margin: 0 10px 0 0; }
+
+.CustomizeBody .ShareButton, .CustomizeBody .PreviewButton {
+    border: 1px solid #edca88;
+    border-radius: 10px;
+    font-weight: 600;
+    margin-top: 10px;
+    min-height: 48px;
+}
+
+.CustomizeBody .ShareButton { color: #291d10; background: #edca88; }
+.CustomizeBody button:disabled { opacity: .48; cursor: default; }
+.CustomizeBody button:enabled:hover { filter: brightness(1.15); }
+.CustomizeBody .RestoreButton { font-size: 14px; text-decoration: underline; }
+
+@media (max-width: 540px) {
+    .CustomizeDialog {
+        margin: auto 0 0;
+        width: 100%;
+        max-width: 100%;
+        border-radius: 20px 20px 0 0;
+    }
+    .CustomizeBody { padding: 24px 20px max(16px, env(safe-area-inset-bottom)); }
+}
+
+.ShareOptions { display: flex; justify-content: space-evenly; }
+.ShareCode { align-self: center; max-width: 100%; }
+.ViewPort:focus-visible { outline: 3px solid #ffe2a5; outline-offset: -3px; }
+@media (prefers-reduced-motion: reduce) {
+    .SwipeIcon { animation: none; left: 0; }
 }

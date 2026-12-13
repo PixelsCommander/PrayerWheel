@@ -1,5 +1,10 @@
-import {AbstractMesh, Mesh, Scene, SceneLoader, Axis, Space, PointerDragBehavior, Vector3} from "@babylonjs/core";
-import "@babylonjs/loaders/";
+import {AbstractMesh} from '@babylonjs/core/Meshes/abstractMesh';
+import {Mesh} from '@babylonjs/core/Meshes/mesh';
+import {Scene} from '@babylonjs/core/scene';
+import {SceneLoader} from '@babylonjs/core/Loading/sceneLoader';
+import {Axis, Space, Vector3} from '@babylonjs/core/Maths/math';
+import {PointerDragBehavior} from '@babylonjs/core/Behaviors/Meshes/pointerDragBehavior';
+import '@babylonjs/loaders/glTF/2.0/glTFLoader';
 import {ContextType} from "../../Context";
 import {minMantraSpeed} from "../../constants";
 import {speedObservable} from "../../observables";
@@ -11,39 +16,30 @@ export class Wheel extends Mesh {
     private minimumSpeed = 0.01;
     private _speed = 0.01;
     private friction = 0.99;
-    private autoRotate = false;
     private lastRelativePosition?: number;
     private context: ContextType;
 
-    constructor(name: string, scene: Scene, context: ContextType) {
+    constructor(name: string, scene: Scene, context: ContextType, failed: () => void) {
         super(name, scene);
         this.context = context;
 
         SceneLoader.ShowLoadingScreen = false;
 
-        SceneLoader.Append("./assets/prayer-wheel/", "prayerdrum.gltf", scene, (sceneArg) => {
-            this.model = this.getScene().meshes.find(mesh => {
-                if (mesh.name === "baked") {
-                    return true;
-                }
-
-                return false;
-            });
-
-            this.rotateWheel();
+        SceneLoader.Append('/assets/prayer-wheel/', 'prayerdrum.gltf', scene, () => {
+            this.model = scene.meshes.find(mesh => mesh.name === 'baked');
+            if (!this.model) return failed();
             this.initDrag();
-
-            const preloader = document.getElementById("Loader");
-
-            if (preloader !== null) {
-                preloader.style.opacity = '0';
-                setTimeout(() => {
-                    document.body.removeChild(preloader);
-                }, 1000);
-            }
-
-            setTimeout(() => context.loaded = true, 1000);
-        });
+            scene.onBeforeRenderObservable.add(this.rotateWheel);
+            scene.executeWhenReady(() => {
+                if (scene.isDisposed) return;
+                context.loaded = true;
+                const loader = document.getElementById('Loader');
+                if (loader) {
+                    loader.style.opacity = '0';
+                    window.setTimeout(() => loader.remove(), 450);
+                }
+            });
+        }, undefined, failed);
     }
 
     initDrag() {
@@ -55,7 +51,7 @@ export class Wheel extends Mesh {
             const pickResult = this.getScene().pick(this.getScene().pointerX, this.getScene().pointerY);
 
             if (pickResult && pickResult.hit && pickResult.pickedPoint) {
-                this.lastRelativePosition = pickResult.pickedPoint.z;
+                this.lastRelativePosition = Math.max(-1, Math.min(1, pickResult.pickedPoint.z / 2.5));
             }
         })
 
@@ -64,7 +60,7 @@ export class Wheel extends Mesh {
 
             if (pickResult && pickResult.hit && pickResult.pickedPoint) {
 
-                const relativePosition = Math.min(1, pickResult.pickedPoint.z / 2.5);
+                const relativePosition = Math.max(-1, Math.min(1, pickResult.pickedPoint.z / 2.5));
 
                 if (this.lastRelativePosition !== undefined) {
                     const oldAngle = Math.acos(this.lastRelativePosition);
@@ -133,6 +129,6 @@ export class Wheel extends Mesh {
         this.setSpeedToContext(newSpeed);
         this.speed = newSpeed;
 
-        requestAnimationFrame(this.rotateWheel);
+
     }
 }

@@ -1,18 +1,17 @@
+import {labels} from '../labels';
 import * as React from 'react';
-import {
-    Scene,
-    Vector3,
-    DirectionalLight,
-    Engine,
-    MeshBuilder,
-    CubeTexture,
-    Color3,
-    Texture,
-    PBRMaterial
-} from '@babylonjs/core';
-
-import "@babylonjs/core/Debug/debugLayer";
-import "@babylonjs/inspector";
+import {Scene} from '@babylonjs/core/scene';
+import {Engine} from '@babylonjs/core/Engines/engine';
+import {Vector3, Color3} from '@babylonjs/core/Maths/math';
+import {DirectionalLight} from '@babylonjs/core/Lights/directionalLight';
+import {BoxBuilder} from '@babylonjs/core/Meshes/Builders/boxBuilder';
+import {CubeTexture} from '@babylonjs/core/Materials/Textures/cubeTexture';
+import {Texture} from '@babylonjs/core/Materials/Textures/texture';
+import {PBRMaterial} from '@babylonjs/core/Materials/PBR/pbrMaterial';
+import '@babylonjs/core/Materials/Textures/Loaders/envTextureLoader';
+import "@babylonjs/core/Materials/standardMaterial";
+import "@babylonjs/core/Animations/animatable";
+import "@babylonjs/core/Materials/Textures/Loaders/ddsTextureLoader";
 import { Context } from "../Context";
 
 import {Wheel} from './3d/Wheel';
@@ -29,7 +28,25 @@ export class ViewPort extends React.Component {
     private light!: DirectionalLight;
     private karmaWheel!: Wheel;
 
+    private observer?: IntersectionObserver;
+    private onScreen = true;
+    private draw = () => this.scene.render();
+    private updateRendering = () => {
+        if (document.hidden || !this.onScreen) this.engine.stopRenderLoop(this.draw);
+        else this.engine.runRenderLoop(this.draw);
+    }
+    private resize = () => {
+        const canvas = this.canvas.current!;
+        this.camera.radius = Math.min(23, Math.max(14.3, 9.5 * canvas.clientHeight / canvas.clientWidth));
+        this.engine.resize();
+    }
+    private failed = () => {
+        const loader = document.getElementById('Loader');
+        if (loader) loader.classList.add('failed');
+    }
+
     componentDidMount() {
+        if (!Engine.isSupported()) return this.failed();
         this.engine = new Engine(this.canvas.current, true, undefined, true);
         this.scene = new Scene(this.engine);
 
@@ -40,7 +57,7 @@ export class ViewPort extends React.Component {
         this.light.intensity = 2;
         this.light.shadowEnabled = false;
 
-        var skybox = MeshBuilder.CreateBox("skyBox", {size: 50.0}, this.scene);
+        var skybox = BoxBuilder.CreateBox("skyBox", {size: 50.0}, this.scene);
         var skyboxMaterial = new PBRMaterial("skyBox", this.scene);
         skyboxMaterial.backFaceCulling = false;
         skyboxMaterial.reflectionTexture = new CubeTexture(
@@ -56,21 +73,35 @@ export class ViewPort extends React.Component {
             this.scene.environmentTexture = CubeTexture.CreateFromPrefilteredData(skyboxPath, this.scene);
         }
 
-        this.karmaWheel = new Wheel('wheel', this.scene, this.context);
+        this.karmaWheel = new Wheel('wheel', this.scene, this.context, this.failed);
+        this.resize();
+        window.addEventListener('resize', this.resize);
+        document.addEventListener('visibilitychange', this.updateRendering);
+        if ('IntersectionObserver' in window) {
+            this.observer = new IntersectionObserver(([entry]) => {
+                this.onScreen = entry.isIntersecting;
+                this.updateRendering();
+            });
+            this.observer.observe(this.canvas.current!);
+        }
+        this.updateRendering();
+    }
 
-        this.engine.runRenderLoop(() => {
-            this.scene.render();
-        });
-
-        window.addEventListener('resize', () => {
-            this.engine.resize();
-        });
-
-        // this.scene.debugLayer.show();
+    componentWillUnmount() {
+        if (!this.engine) return;
+        this.observer && this.observer.disconnect();
+        window.removeEventListener('resize', this.resize);
+        document.removeEventListener('visibilitychange', this.updateRendering);
+        this.engine.dispose();
     }
 
     render() {
-        return <canvas ref={this.canvas} className="ViewPort" touch-action="none"></canvas>;
+        return <canvas aria-label={labels.spin} tabIndex={0} role="button" aria-keyshortcuts="Enter Space" onKeyDown={event => {
+            if (event.key === " " || event.key === "Enter") {
+                event.preventDefault();
+                if (this.karmaWheel) this.karmaWheel.setSpeed(1);
+            }
+        }} ref={this.canvas} className="ViewPort" touch-action="none"></canvas>;
     }
 }
 

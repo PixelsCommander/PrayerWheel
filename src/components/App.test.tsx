@@ -7,3 +7,6 @@ it('renders without crashing', () => {
   ReactDOM.render(<App />, div);
   ReactDOM.unmountComponentAtNode(div);
 });
+
+// JSDOM has no WebGL context. Keep the React shell test independent of Babylon.js.
+jest.mock('./ViewPort', () => ({ViewPort: () => null}));

@@ -1,4 +1,6 @@
-import {ArcRotateCamera, Vector3, Scene} from '@babylonjs/core';
+import {ArcRotateCamera} from '@babylonjs/core/Cameras/arcRotateCamera';
+import {Vector3} from '@babylonjs/core/Maths/math';
+import {Scene} from '@babylonjs/core/scene';
 import {speedObservable} from '../../observables';
 import {lerp} from '../../utils';
 

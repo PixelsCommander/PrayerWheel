@@ -1,11 +1,25 @@
-var finalhandler = require('finalhandler');
-var http = require('http');
-var serveStatic = require('serve-static');
+const finalhandler = require('finalhandler');
+const http = require('http');
+const serveStatic = require('serve-static');
+const compress = require('compression')();
 
-var serve = serveStatic('build', { 'index': ['index.html', 'index.htm'] });
-
-var server = http.createServer(function onRequest (req, res) {
-    serve(req, res, finalhandler(req, res))
+const serve = serveStatic('build', {
+    setHeaders(res, file) {
+        if (/\/static\/.*\.[a-f0-9]{8}\./.test(file)) {
+            res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+        }
+    }
 });
 
-server.listen(3000);
+const server = http.createServer((req, res) => {
+    const url = new URL('http://localhost' + req.url);
+    if (/^\/(?:[a-z-]+\/)?index\.html$/.test(url.pathname)) {
+        res.writeHead(301, {Location: url.pathname.slice(0, -'index.html'.length) + url.search});
+        return res.end();
+    }
+    if (url.searchParams.has('hint')) res.setHeader('X-Robots-Tag', 'noindex');
+    compress(req, res, () => serve(req, res, finalhandler(req, res)));
+});
+
+if (require.main === module) server.listen(process.env.PORT || 3000);
+module.exports = server;

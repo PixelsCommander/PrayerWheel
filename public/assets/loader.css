@@ -1,68 +1,31 @@
-.Loader {
-    z-index: 999;
+#Loader {
     position: absolute;
-    top: 0;
-    left: 0;
-    height: 100%;
+    inset: 0;
+    background: #201b17;
+    pointer-events: none;
+    transition: opacity .45s;
+}
+#Loader img {
     width: 100%;
-    background-color: white;
-    max-width: 100%;
-    transition: all 1s ease;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(.8);
 }
-
-.Centered {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-}
-
-.Loader-content {
-    max-width: 500px;
-    padding: 20px;
-}
-
-.Wheel {
-    padding: 10% 0 10% 0;
-    animation: spin 8s infinite linear;
-}
-
-.Header {
-    padding: 0 0 0 0;
-    max-width: 100%;
-}
-
-.Loader-text, .Bottom-link {
-    font-family: Helvetica;
-    font-size: 14px;
-    min-width: 100%;
-    max-width: 500px;
-    text-align: center;
-}
-
-.Bottom-link {
-    color: black;
-    text-decoration: underline;
+#Loader p {
     position: absolute;
-    bottom: 5%;
+    top: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #201b17e6;
+    color: #ffe2a5;
+    padding: .8em 1.4em;
+    border-radius: 2em;
+    text-align: center;
+    width: max-content;
+    max-width: 70%;
 }
-
-@keyframes blink {
-    50% {
-        opacity: 0.0;
-    }
-}
-@-webkit-keyframes blink {
-    50% {
-        opacity: 0.0;
-    }
-}
-.Blink {
-    animation: blink 1s step-start 0s infinite;
-    -webkit-animation: blink 1s step-start 0s infinite;
-}
-
-@keyframes spin {
-    0%  {-webkit-transform: rotate(0deg);}
-    100% {-webkit-transform: rotate(360deg);}
+#Loader .error, #Loader.failed .loading { display: none; }
+#Loader.failed .error { display: block; }
+@media (max-aspect-ratio: 2/3) {
+    #Loader img { object-fit: contain; }
 }

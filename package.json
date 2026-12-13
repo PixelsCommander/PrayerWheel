@@ -4,25 +4,30 @@
   "private": true,
   "dependencies": {
     "@babylonjs/core": "^4.0.3",
-    "@babylonjs/inspector": "^4.0.3",
     "@babylonjs/loaders": "^4.0.3",
     "@types/jest": "24.0.13",
     "@types/node": "12.0.2",
     "@types/react": "16.8.17",
     "@types/react-dom": "16.8.4",
+    "compression": "^1.5.2",
+    "finalhandler": "1.3.2",
     "pepjs": "^0.5.2",
+    "qrcode": "1.5.4",
     "react": "^16.8.6",
     "react-dom": "^16.8.6",
     "react-scripts": "3.0.1",
-    "server-static": "^2.0.5",
-    "typescript": "3.4.5"
+    "serve-static": "1.16.2",
+    "typescript": "3.4.5",
+    "web-vitals": "4.2.4"
   },
   "scripts": {
-    "dev": "react-scripts start",
-    "build": "react-scripts build",
+    "dev": "node --openssl-legacy-provider node_modules/react-scripts/scripts/start.js",
+    "build": "node scripts/build.js",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
-    "start": "node server"
+    "start": "node server",
+    "test:site": "node scripts/test-site.js",
+    "test:browser": "node scripts/test-browser.js"
   },
   "eslintConfig": {
     "extends": "react-app"
@@ -38,5 +43,9 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "devDependencies": {
+    "playwright-core": "1.55.1",
+    "jsdom": "^14.0.0"
   }
 }

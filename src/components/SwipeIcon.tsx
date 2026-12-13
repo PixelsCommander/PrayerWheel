@@ -1,3 +1,4 @@
+import {labels} from '../labels';
 import * as React from 'react';
 import { swipeIntroLength, swipeFadeInLength } from "../constants";
 
@@ -17,14 +18,22 @@ export class SwipeIcon extends React.Component<{}, SwipeIconState> {
         };
     }
 
+    private hideTimer?: number;
+    private removeTimer?: number;
+
+    componentWillUnmount() {
+        window.clearTimeout(this.hideTimer);
+        window.clearTimeout(this.removeTimer);
+    }
+
     componentDidMount() {
-        setTimeout(() => {
+        this.hideTimer = window.setTimeout(() => {
             this.setState({
                 visible: false,
             });
         }, swipeIntroLength);
 
-        setTimeout(() => {
+        this.removeTimer = window.setTimeout(() => {
             this.setState({
                 removed: true,
             });
@@ -40,7 +49,7 @@ export class SwipeIcon extends React.Component<{}, SwipeIconState> {
         }
 
         return !this.state.removed ? <div className="DialogOverlay">
-            <img alt="Swipe pointer" className={classNames.join(' ')} src="./assets/swipe-icon.svg"/>
+            <img alt={labels.spin} className={classNames.join(' ')} src="/assets/swipe-icon.svg"/>
         </div> : null;
     }
 }
