@@ -36,3 +36,18 @@ The English landing page lives in `public/index.html`. Edit the other languages 
 The canonical origin is `https://karmawheel.org`. Shared messages are excluded from the sitemap, canonical URLs, social previews and local Web Vitals events. The included Node server adds a noindex header to requests with a hint. On a static host, configure the same header at the host if needed. Links remain public to anyone who knows the URL.
 
 The browser emits `wheel-metric` events with the canonical path, acquisition channel, metric name and numeric value. No analytics collector is configured by default.
+
+## Production deployment
+
+On pushes to `master`, [GitHub Actions](.github/workflows/deploy.yml) runs Jest, builds the site and checks the generated pages. If all checks pass, it copies the build over SCP to `/home/u4344/domains/karmawheel.org` on port 1222.
+
+Before the first push, set these [repository Actions secrets](https://github.com/PixelsCommander/PrayerWheel/settings/secrets/actions).
+
+| Secret | Value |
+| --- | --- |
+| `SSH_HOST` | Deployment hostname without a port |
+| `FTP_USER` | SSH username |
+| `FTP_PASSWORD` | SSH password |
+| `SSH_KNOWN_HOSTS` | Verified OpenSSH host entry for `[hostname]:1222` using the same hostname as `SSH_HOST` |
+
+Use the existing deployment credentials. To obtain the host entry, run `ssh-keyscan -p 1222 hostname` with the actual hostname. Verify the key fingerprint with the hosting provider before saving the matching line.

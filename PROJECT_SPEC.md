@@ -87,7 +87,7 @@ The project uses TypeScript 3.4.5, Create React App with `react-scripts` 3.0.1, 
 
 The server imports `serve-static` and `finalhandler`. Neither is a direct dependency in [package.json](package.json), which lists `server-static`. Startup depends on those imports being available through the installed dependency tree.
 
-The [CircleCI configuration](.circleci/config.yml) targets `master`, uses a Node 8 image, installs dependencies, builds, and copies the output to the karmawheel.org host over SCP. It has no test step. This describes the checked-in configuration. Current deployment status and compatibility with newer Node versions are unverified.
+On pushes to `master`, the [GitHub Actions workflow](.github/workflows/deploy.yml) installs locked dependencies on Node 22, runs Jest, builds the site, checks the generated pages and deploys to karmawheel.org over SCP. See [production deployment](README.md#production-deployment) for the required secrets.
 
 ## Acceptance checks
 
