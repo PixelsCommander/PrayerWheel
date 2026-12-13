@@ -60,9 +60,8 @@ Configure the [`prayer-wheel` environment](https://github.com/PixelsCommander/Pr
 | `SSH_HOST` | Deployment hostname without a port |
 | `FTP_USER` | SSH username |
 | `FTP_PASSWORD` | SSH password |
-| `SSH_KNOWN_HOSTS` | Verified OpenSSH host entry for `[hostname]:1222` using the same hostname as `SSH_HOST` |
 
-Use the existing deployment credentials. To obtain the host entry, run `ssh-keyscan -p 1222 hostname` with the actual hostname. Verify the key fingerprint with the hosting provider before saving the matching line.
+Each fresh GitHub-hosted runner automatically trusts the first SSH host key it receives. The workflow cannot detect a server key change between runs.
 
 ## License
 

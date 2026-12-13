@@ -40,12 +40,8 @@ jobs:
           FTP_USER: ${{ secrets.FTP_USER || vars.FTP_USER }}
           SSHPASS: ${{ secrets.FTP_PASSWORD }}
           SSH_HOST: ${{ secrets.SSH_HOST || vars.SSH_HOST }}
-          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS || vars.SSH_KNOWN_HOSTS }}
         run: |
           : "${FTP_USER:?Missing FTP_USER}" "${SSHPASS:?Missing FTP_PASSWORD}"
-          : "${SSH_HOST:?Missing SSH_HOST}" "${SSH_KNOWN_HOSTS:?Missing SSH_KNOWN_HOSTS}"
-          printf '%s\n' "$SSH_KNOWN_HOSTS" > "$RUNNER_TEMP/known_hosts"
-          sshpass -e scp -P 1222 -rp \
-            -o StrictHostKeyChecking=yes \
-            -o UserKnownHostsFile="$RUNNER_TEMP/known_hosts" \
+          : "${SSH_HOST:?Missing SSH_HOST}"
+          sshpass -e scp -P 1222 -rp -o StrictHostKeyChecking=accept-new \
             ./build/* "$FTP_USER@$SSH_HOST:/home/u4344/domains/karmawheel.org"
