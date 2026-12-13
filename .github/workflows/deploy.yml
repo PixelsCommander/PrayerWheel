@@ -13,6 +13,7 @@ concurrency:
 
 jobs:
   deploy:
+    environment: prayer-wheel
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -36,10 +37,10 @@ jobs:
 
       - name: Deploy to karmawheel.org
         env:
-          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_USER: ${{ secrets.FTP_USER || vars.FTP_USER }}
           SSHPASS: ${{ secrets.FTP_PASSWORD }}
-          SSH_HOST: ${{ secrets.SSH_HOST }}
-          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          SSH_HOST: ${{ secrets.SSH_HOST || vars.SSH_HOST }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS || vars.SSH_KNOWN_HOSTS }}
         run: |
           : "${FTP_USER:?Missing FTP_USER}" "${SSHPASS:?Missing FTP_PASSWORD}"
           : "${SSH_HOST:?Missing SSH_HOST}" "${SSH_KNOWN_HOSTS:?Missing SSH_KNOWN_HOSTS}"
