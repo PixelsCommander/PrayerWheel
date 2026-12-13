@@ -51,7 +51,7 @@ The browser emits `wheel-metric` events with the canonical path, acquisition cha
 
 ## Production deployment
 
-On pushes to `master`, [GitHub Actions](.github/workflows/deploy.yml) runs Jest, builds the site and checks the generated pages. If all checks pass, it copies the build over SCP to `/home/u4344/domains/karmawheel.org` on port 1222.
+On pushes to `master`, [GitHub Actions](.github/workflows/deploy.yml) runs Jest, builds the site and checks the generated pages. If all checks pass, it copies the build over SCP to `/home/u4344/domains/karmawheel.org` on port 22.
 
 Configure the [`prayer-wheel` environment](https://github.com/PixelsCommander/PrayerWheel/settings/environments) under **Settings → Environments**. Store `FTP_PASSWORD` as a secret. The other settings can be secrets or variables. The workflow checks secrets first and also accepts repository-level settings.
 
