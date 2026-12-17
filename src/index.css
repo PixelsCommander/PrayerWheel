@@ -198,7 +198,8 @@ code {
 
 .ShareOptions { display: flex; justify-content: space-evenly; }
 .ShareCode { align-self: center; max-width: 100%; }
-.ViewPort:focus-visible { outline: 3px solid #ffe2a5; outline-offset: -3px; }
+canvas.ViewPort { -webkit-tap-highlight-color: transparent; outline: none; }
+canvas.ViewPort:focus-visible:not([data-pointer-focus]) { outline: 3px solid #ffe2a5; outline-offset: -3px; }
 @media (prefers-reduced-motion: reduce) {
     .SwipeIcon { animation: none; left: 0; }
 }

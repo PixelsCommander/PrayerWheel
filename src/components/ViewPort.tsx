@@ -96,12 +96,16 @@ export class ViewPort extends React.Component {
     }
 
     render() {
-        return <canvas aria-label={labels.spin} tabIndex={0} role="button" aria-keyshortcuts="Enter Space" onKeyDown={event => {
-            if (event.key === " " || event.key === "Enter") {
-                event.preventDefault();
-                if (this.karmaWheel) this.karmaWheel.setSpeed(1);
-            }
-        }} ref={this.canvas} className="ViewPort" touch-action="none"></canvas>;
+        return <canvas aria-label={labels.spin} tabIndex={0} role="button" aria-keyshortcuts="Enter Space"
+            onPointerDown={event => event.currentTarget.dataset.pointerFocus = "true"}
+            onBlur={event => { delete event.currentTarget.dataset.pointerFocus; }}
+            onKeyDown={event => {
+                delete event.currentTarget.dataset.pointerFocus;
+                if (event.key === " " || event.key === "Enter") {
+                    event.preventDefault();
+                    if (this.karmaWheel) this.karmaWheel.setSpeed(1);
+                }
+            }} ref={this.canvas} className="ViewPort" touch-action="none"></canvas>;
     }
 }
 
