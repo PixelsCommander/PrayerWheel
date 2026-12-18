@@ -43,7 +43,7 @@ function page(template, path, lang, article) {
     if (article) {
         // Reading pages need neither the 3D engine nor its preloads and styles.
         find('#wheel').remove();
-        doc.querySelectorAll('noscript, link[rel=preload], link[href*="/static/"], link[href="/assets/loader.css"], script:not([type="application/ld+json"]):not([src="/assets/metrics.js"])')
+        doc.querySelectorAll('noscript, link[rel=preload], link[href*="/static/"], link[href="/assets/loader.css"], script:not([data-gtm]):not([type="application/ld+json"]):not([src="/assets/metrics.js"])')
             .forEach(el => el.remove());
         const slug = path.split('/')[1];
         const src = '/images/' + article.image + '.webp';
